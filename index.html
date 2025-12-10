@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitmeals - Fuel Your Goals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            background: #fafafa;
+        }
+
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+        }
+
+        .hero {
+            margin-top: 80px;
+            padding: 100px 40px 80px;
+            background: linear-gradient(165deg, #FFF5F0 0%, #FFE8DC 50%, #FFF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,107,53,0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4em;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            color: #1a1a1a;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #FF6B35;
+            padding: 18px 40px;
+            border: 2px solid #FF6B35;
+            border-radius: 35px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #FF6B35;
+            color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .visual-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            transition: transform 0.5s;
+        }
+
+        .visual-box:hover {
+            transform: rotate(0deg);
+        }
+
+        .visual-item {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .visual-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .visual-icon {
+            font-size: 2.5em;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .unique-features {
+            padding: 100px 40px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 3em;
+            font-weight: 900;
+            color: #1a1a1a;
+        }
+
+        .features-layout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .feature-box {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+            padding: 45px;
+            border-radius: 25px;
+            border: 3px solid transparent;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .feature-box:hover::before {
+            opacity: 1;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-10px);
+            border-color: #FF6B35;
+        }
+
+        .feature-box:hover * {
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-number {
+            font-size: 4em;
+            font-weight: 900;
+            color: #FF6B35;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+
+        .feature-name {
+            font-size: 1.7em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .feature-desc {
+            font-size: 1.05em;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .plans-section {
+            padding: 100px 40px;
+            background: linear-gradient(165deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            position: relative;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .plan-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            z-index: 0;
+        }
+
+        .plan-item:hover::before {
+            opacity: 0.15;
+        }
+
+        .plan-item:hover {
+            transform: scale(1.05);
+            border-color: #FF6B35;
+        }
+
+        .plan-label {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-cal {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            color: #F7931E;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-purpose {
+            font-size: 0.95em;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .plan-cost {
+            font-size: 1.6em;
+            font-weight: 900;
+            color: white;
+            padding-top: 25px;
+            border-top: 2px solid rgba(255,255,255,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .macros-section {
+            padding: 100px 40px;
+            background: white;
+        }
+
+        .macros-display {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .macro-box {
+            background: #fafafa;
+            padding: 35px;
+            border-radius: 20px;
+            border-left: 6px solid #FF6B35;
+            transition: all 0.3s;
+        }
+
+        .macro-box:hover {
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+            transform: translateX(10px);
+        }
+
+        .macro-title {
+            font-size: 1.4em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .macro-ratio {
+            font-size: 1.05em;
+            color: #FF6B35;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .macro-info {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .delivery-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #FFF5F0 0%, #FFE8DC 100%);
+        }
+
+        .delivery-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .delivery-info h2 {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        .delivery-details {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .delivery-locations {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .location-tag {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            font-weight: 700;
+            color: #FF6B35;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .delivery-options-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .delivery-opt {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .delivery-opt:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .opt-icon {
+            font-size: 3em;
+        }
+
+        .opt-details h4 {
+            font-size: 1.4em;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+        }
+
+        .opt-price {
+            font-size: 1.2em;
+            color: #FF6B35;
+            font-weight: 700;
+        }
+
+        .cta-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 25px;
+        }
+
+        .cta-section p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 60px 40px 30px;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            font-size: 2em;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: #F7931E;
+        }
+
+        .footer-links p {
+            margin-bottom: 12px;
+            color: #999;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .features-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .plans-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .macros-display {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .delivery-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .plans-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .macros-display {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-logo">FITMEALS</div>
+        <button class="nav-btn">Get Started</button>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Fuel Your <span class="hero-highlight">Ambition</span> With Every Bite</h1>
+                <p class="hero-subtitle">Personalized meal plans designed for athletes, professionals, and anyone serious about their health goals in Tashkent.</p>
+                <div class="hero-cta">
+                    <button class="btn-primary">Start 50% OFF Trial</button>
+                    <button class="btn-secondary">See Menu</button>
+                </div>
+                <p style="color: #999; font-size: 0.95em;">⚡ 30-40 min delivery • 🔄 Cancel anytime • 💳 Flexible payments</p>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-box">
+                    <div class="visual-item">
+                        <span class="visual-icon">🎯</span>
+                        <div>
+                            <strong style="display: block; font-size: 1.2em; margin-bottom: 5px;">Choose Your Goal</strong>
+                            <span style="color: #666;">Weight loss, muscle gain, or maintenance</span>
+                        </div>
+                    </div>
+                    <div class="visual-item">
+                        <span class="visual-icon">🧬</span>
+                        <div>
+                            <strong style="display: block; font-size: 1.2em; margin-bottom: 5px;">Set Your Macros</strong>
+                            <span style="color: #666;">Protein, carbs, fats - your way</span>
+                        </div>
+                    </div>
+                    <div class="visual-item">
+                        <span class="visual-icon">🍽️</span>
+                        <div>
+                            <strong style="display: block; font-size: 1.2em; margin-bottom: 5px;">Pick Your Meals</strong>
+                            <span style="color: #666;">Fresh, delicious, delivered daily</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="unique-features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">WHAT MAKES US DIFFERENT</span>
+                <h2 class="section-title">Beyond Basic Meal Delivery</h2>
+            </div>
+            <div class="features-layout">
+                <div class="feature-box">
+                    <div class="feature-number">01</div>
+                    <h3 class="feature-name">Total Customization</h3>
+                    <p class="feature-desc">Unlike competitors offering fixed menus, you control everything: calories, macros, and individual meal selection. Your body, your rules.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-number">02</div>
+                    <h3 class="feature-name">Smart Tracking App</h3>
+                    <p class="feature-desc">Monitor progress, adjust plans weekly, and get AI-powered suggestions based on your actual results. Your nutrition evolves with you.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-number">03</div>
+                    <h3 class="feature-name">Delivery Your Way</h3>
+                    <p class="feature-desc">Split deliveries across the day—breakfast at home, lunch at work, dinner after gym. No more carrying containers everywhere.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-number">04</div>
+                    <h3 class="feature-name">Science-Backed</h3>
+                    <p class="feature-desc">We understand that macro ratios determine what you lose or gain. Perfect for athletes who know the difference matters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="plans-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" style="background: rgba(255,255,255,0.2);">CALORIE PLANS</span>
+                <h2 class="section-title" style="color: white;">Find Your Perfect Match</h2>
+            </div>
+            <div class="plans-grid">
+                <div class="plan-item">
+                    <div class="plan-label">LIGHT</div>
+                    <div class="plan-cal">1600-1800 kcal</div>
+                    <p class="plan-purpose">Sustainable weight loss without hunger</p>
+                    <div class="plan-cost">490K sum<span style="font-size: 0.5em; opacity: 0.7;">/week</span></div>
+                </div>
+                <div class="plan-item">
+                    <div class="plan-label">BALANCE</div>
+                    <div class="plan-cal">2000-2200 kcal</div>
+                    <p class="plan-purpose">Energy for busy professionals</p>
+                    <div class="plan-cost">560K sum<span style="font-size: 0.5em; opacity: 0.7;">/week</span></div>
+                </div>
+                <div class="plan-item">
+                    <div class="plan-label">MUSCLE</div>
+                    <div class="plan-cal">2500-2800 kcal</div>
+                    <p class="plan-purpose">Build lean mass effectively</p>
+                    <div class="plan-cost">650K sum<span style="font-size: 0.5em; opacity: 0.7;">/week</span></div>
+                </div>
+                <div class="plan-item">
+                    <div class="plan-label">MAX</div>
+                    <div class="plan-cal">3000+ kcal</div>
+                    <p class="plan-purpose">For serious athletes</p>
+                    <div class="plan-cost">720K sum<span style="font-size: 0.5em; opacity: 0.7;">/week</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="macros-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">MACRO STYLES</span>
+                <h2 class="section-title">Dial In Your Nutrition</h2>
+            </div>
+            <div class="macros-display">
+                <div class="macro-box">
+                    <div class="macro-title">High Protein</div>
+                    <div class="macro-ratio">40% • 30% • 30%</div>
+                    <p class="macro-info">Maximize muscle synthesis and recovery</p>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-title">Low Carb</div>
+                    <div class="macro-ratio">30% • 20% • 50%</div>
+                    <p class="macro-info">Fat loss while preserving muscle mass</p>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-title">Balanced</div>
+                    <div class="macro-ratio">30% • 40% • 30%</div>
+                    <p class="macro-info">Sustainable nutrition for everyone</p>
+                </div>
+                <div class="macro-box">
+                    <div class="macro-title">Plant-Based</div>
+                    <div class="macro-ratio">25% • 50% • 25%</div>
+                    <p class="macro-info">Complete vegetarian nutrition</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="delivery-section">
+        <div class="container">
+            <div class="delivery-content">
+                <div class="delivery-info">
+                    <h2>Delivered Fresh, On Your Schedule</h2>
+                    <p class="delivery-details">Three strategically located kitchens across Tashkent ensure your meals arrive fresh within 30-40 minutes.</p>
+                    <div class="delivery-locations">
+                        <div class="location-tag">📍 South: Yunusabad / Mirzo Ulugbek</div>
+                        <div class="location-tag">📍 Center: Mirabad / Yakkasaray</div>
+                        <div class="location-tag">📍 West: Sergeli / Chilanzar</div>
+                    </div>
+                </div>
+                <div class="delivery-options-box">
+                    <div class="delivery-opt">
+                        <span class="opt-icon">🌅</span>
+                        <div class="opt-details">
+                            <h4>Once Daily</h4>
+                            <p class="opt-price">FREE</p>
+                        </div>
+                    </div>
+                    <div class="delivery-opt">
+                        <span class="opt-icon">🌅🌆</span>
+                        <div class="opt-details">
+                            <h4>Twice Daily</h4>
+                            <p class="opt-price">+20K sum</p>
+                        </div>
+                    </div>
+                    <div class="delivery-opt">
+                        <span class="opt-icon">🌅🌆🌃</span>
+                        <div class="opt-details">
+                            <h4>Three Times Daily</h4>
+                            <p class="opt-price">+40K sum</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Transform?</h2>
+            <p>Join hundreds of Tashkent residents achieving their fitness goals</p>
+            <button class="btn-primary" style="background: white; color: #FF6B35; font-size: 1.2em;">Claim Your 50% First Day Discount</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>FITMEALS</h3>
+                <p style="color: #999; line-height: 1.8;">Personalized nutrition delivery service for athletes, professionals, and health-conscious individuals in Tashkent.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <p>📧 info@fitmeals.uz</p>
+                <p>📱 +998 XX XXX XX XX</p>
+                <p>📍 Tashkent, Uzbekistan</p>
+            </div>
+            <div class="footer-links">
+                <h4>Follow Us</h4>
+                <p>Instagram</p>
+                <p>Telegram</p>
+                <p>Facebook</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Fitmeals. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
